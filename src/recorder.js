@@ -35,7 +35,7 @@ export class ShowcaseRecorder {
     this.onComplete = onComplete;
     this.onError = onError;
     this.recording = false;
-    this.durationSec = 16;
+    this.durationSec = 30;
     this._mediaRecorder = null;
     this._chunks = [];
     this._compCanvas = null;

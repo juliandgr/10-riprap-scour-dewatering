@@ -11,7 +11,7 @@ Standalone interactive 3D diorama illustrating shoreline riprap `D50` stone stab
 - **Coastal Squall 3D Diorama:** Dark storm-slate framing, 3-layer geological strata slab, concrete culvert outfall pipe, timber wingwall, cofferdam sump pit, orange diesel trash pump with flashing strobe, staked silt fence, parked excavator on timber mats, windswept coastal pines, and animated driving rain streaks (`LineSegments`).
 - **Dual Unit System:** Live **US Customary / SI Metric** toggle (`ft`/`m`, `in`/`mm`, `ft/s`/`m/s`, `gpm`/`L/s`).
 - **Performance:** Vanilla Three.js + Vite ES modules, capped pixel ratio (`1.5`), baked shadow map (`autoUpdate = false`), single-draw-call rain streaks, and zero live-HUD backdrop blurs.
-- **Discreet Video Export:** Press `R` (or click the small footer `Rec` trigger) to run a 16-second automated orbit export in `1:1` or `16:9` at `1080p`, `2K`, or `4K`.
+- **Discreet Video Export:** Press `R` (or click the small footer `Rec` trigger) to run a 30-second automated orbit export in `1:1` or `16:9` at `1080p`, `2K`, or `4K`.
 
 ## Local Development
 

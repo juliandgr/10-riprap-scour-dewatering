@@ -435,3 +435,104 @@ input[type='range'] { width: 100%; accent-color: var(--accent); cursor: pointer;
   .fps-pill { top: 56px; bottom: auto; right: 10px; }
   .hud-footer { padding: 5px 10px; font-size: 9.5px; }
 }
+
+/* Live Field Insight / Phenomenon Card (Bottom-Left) */
+.live-insight-card {
+  position: fixed;
+  left: 14px;
+  bottom: 42px;
+  z-index: 14;
+  width: min(440px, calc(100vw - 320px));
+  background: rgba(14, 20, 28, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 3.5px solid #3fd6a4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #eef3f7;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.live-insight-card.is-warn {
+  border-left-color: #eab238;
+  background: rgba(24, 22, 16, 0.94);
+}
+.live-insight-card.is-fail {
+  border-left-color: #e54e42;
+  background: rgba(34, 16, 18, 0.95);
+}
+.live-insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.live-insight-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.live-insight-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3fd6a4;
+  flex-shrink: 0;
+}
+.live-insight-card.is-warn .live-insight-dot { background: #eab238; }
+.live-insight-card.is-fail .live-insight-dot { background: #e54e42; }
+.live-insight-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9bb0c2;
+}
+.live-insight-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f3f7fa;
+  line-height: 1.25;
+}
+.live-insight-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #9bb0c2;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.live-insight-body {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #cdd9e5;
+}
+.live-insight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 1px;
+}
+.live-insight-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 2.5px 6.5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #dce7f2;
+  white-space: nowrap;
+}
+.live-insight-card.is-minimized .live-insight-body,
+.live-insight-card.is-minimized .live-insight-chips {
+  display: none;
+}
+@media (max-width: 780px) {
+  .live-insight-card { display: none; }
+}

@@ -2,14 +2,14 @@ import { formatIn, formatVel, formatFlow } from './units.js';
 
 const PRESETS = {
   '1:1': {
-    '1080p': { w: 1080, h: 1080, fps: 30, bps: 16_000_000 },
-    '2k':    { w: 1440, h: 1440, fps: 30, bps: 28_000_000 },
-    '4k':    { w: 2160, h: 2160, fps: 30, bps: 48_000_000 },
+    '1080p': { w: 1080, h: 1080, fps: 30, bps: 10_000_000 },
+    '2k':    { w: 1440, h: 1440, fps: 30, bps: 18_000_000 },
+    '4k':    { w: 2160, h: 2160, fps: 30, bps: 30_000_000 },
   },
   '16:9': {
-    '1080p': { w: 1920, h: 1080, fps: 30, bps: 16_000_000 },
-    '2k':    { w: 2560, h: 1440, fps: 30, bps: 28_000_000 },
-    '4k':    { w: 3840, h: 2160, fps: 30, bps: 48_000_000 },
+    '1080p': { w: 1920, h: 1080, fps: 30, bps: 10_000_000 },
+    '2k':    { w: 2560, h: 1440, fps: 30, bps: 18_000_000 },
+    '4k':    { w: 3840, h: 2160, fps: 30, bps: 30_000_000 },
   },
 };
 
@@ -35,6 +35,7 @@ export class ShowcaseRecorder {
     this.onComplete = onComplete;
     this.onError = onError;
     this.recording = false;
+    this._lastCaptureMs = 0;
     this.durationSec = 30;
     this._mediaRecorder = null;
     this._chunks = [];
@@ -113,11 +114,14 @@ export class ShowcaseRecorder {
 
     this._startTime = performance.now();
     this.recording = true;
-    this._mediaRecorder.start(250);
+    this._mediaRecorder.start(1000);
   }
 
   tick({ camera, controls, scene, state, evalRes, updateFrustum }) {
     if (!this.recording) return;
+    const _nowCap = performance.now();
+    if (this._lastCaptureMs && _nowCap - this._lastCaptureMs < 32) return;
+    this._lastCaptureMs = _nowCap;
     const elapsed = (performance.now() - this._startTime) / 1000;
     const p = Math.min(1, elapsed / this.durationSec);
     this.onProgress?.(p);
@@ -160,6 +164,7 @@ export class ShowcaseRecorder {
   stop({ camera, controls, updateFrustum }) {
     if (!this.recording) return;
     this.recording = false;
+    this._lastCaptureMs = 0;
     if (this._mediaRecorder && this._mediaRecorder.state !== 'inactive') {
       this._mediaRecorder.stop();
     }

@@ -235,7 +235,7 @@ const lblAspect1x1 = document.getElementById('lbl-aspect-1x1');
 const lblAspect16x9 = document.getElementById('lbl-aspect-16x9');
 
 let selectedAspect = '1:1';
-let selectedRes = '2k';
+let selectedRes = '1080p';
 if (isCoarsePointer) mobileRecHint.hidden = false;
 
 const recorder = new ShowcaseRecorder({

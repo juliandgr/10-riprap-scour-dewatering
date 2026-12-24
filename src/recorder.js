@@ -2,14 +2,14 @@ import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 
 const PRESETS = {
   '1:1': {
-    '1080p': { w: 1080, h: 1080, fps: 30, bps: 8_000_000 },
-    '2k':    { w: 1440, h: 1440, fps: 30, bps: 14_000_000 },
-    '4k':    { w: 2160, h: 2160, fps: 30, bps: 24_000_000 },
+    '1080p': { w: 1080, h: 1080, fps: 60, bps: 12_000_000 },
+    '2k':    { w: 1440, h: 1440, fps: 60, bps: 20_000_000 },
+    '4k':    { w: 2160, h: 2160, fps: 60, bps: 32_000_000 },
   },
   '16:9': {
-    '1080p': { w: 1920, h: 1080, fps: 30, bps: 8_000_000 },
-    '2k':    { w: 2560, h: 1440, fps: 30, bps: 14_000_000 },
-    '4k':    { w: 3840, h: 2160, fps: 30, bps: 24_000_000 },
+    '1080p': { w: 1920, h: 1080, fps: 60, bps: 12_000_000 },
+    '2k':    { w: 2560, h: 1440, fps: 60, bps: 20_000_000 },
+    '4k':    { w: 3840, h: 2160, fps: 60, bps: 32_000_000 },
   },
 };
 
@@ -22,7 +22,7 @@ const ARC_START = Math.PI * -0.18;
 const ARC_SWEEP = Math.PI * 0.62;
 
 async function pickH264Config(w, h, fps, bps) {
-  const codecs = ['avc1.640028', 'avc1.4d002a', 'avc1.42002a', 'avc1.42001f'];
+  const codecs = ['avc1.640033', 'avc1.64002a', 'avc1.4d002a', 'avc1.42002a', 'avc1.640028'];
   for (const codec of codecs) {
     const cfg = {
       codec,
@@ -74,7 +74,7 @@ export class ShowcaseRecorder {
     this._ready = false;
     this._stopping = false;
     this._frameIdx = 0;
-    this._totalFrames = 900;
+    this._totalFrames = 1800;
     this._muxer = null;
     this._target = null;
     this._encoder = null;
@@ -248,7 +248,7 @@ export class ShowcaseRecorder {
       timestamp: this._frameIdx * frameDurUs,
       duration: frameDurUs,
     });
-    this._encoder.encode(vf, { keyFrame: this._frameIdx % 60 === 0 });
+    this._encoder.encode(vf, { keyFrame: this._frameIdx % 120 === 0 });
     vf.close();
 
     this._frameIdx++;

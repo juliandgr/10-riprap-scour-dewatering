@@ -15,12 +15,12 @@ const PRESETS = {
 
 function pickMimeType() {
   const candidates = [
-    'video/webm;codecs=h264',
     'video/mp4;codecs=avc1.42E01E',
-    'video/webm;codecs=vp8',
-    'video/webm;codecs=vp9',
-    'video/webm',
+    'video/mp4;codecs=avc1',
     'video/mp4',
+    'video/webm;codecs=h264',
+    'video/webm;codecs=vp8',
+    'video/webm',
   ];
   for (const m of candidates) {
     if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) return m;

@@ -22,20 +22,29 @@ const ARC_START = Math.PI * -0.18;
 const ARC_SWEEP = Math.PI * 0.62;
 
 async function pickH264Config(w, h, fps, bps) {
-  const codecs = ['avc1.4d002a', 'avc1.42002a', 'avc1.640028', 'avc1.42001f'];
+  const px = w * h;
+  const codecs =
+    px > 4_000_000
+      ? ['avc1.640034', 'avc1.640033', 'avc1.4d0033', 'avc1.420033', 'avc1.640032']
+      : px > 2_200_000
+        ? ['avc1.640033', 'avc1.640032', 'avc1.4d0032', 'avc1.420032', 'avc1.4d002a']
+        : ['avc1.4d002a', 'avc1.42002a', 'avc1.64002a', 'avc1.640028', 'avc1.42001f'];
   for (const codec of codecs) {
-    const cfg = {
-      codec,
-      width: w,
-      height: h,
-      bitrate: bps,
-      framerate: fps,
-      avc: { format: 'avc' },
-    };
-    try {
-      const sup = await VideoEncoder.isConfigSupported(cfg);
-      if (sup.supported) return cfg;
-    } catch {}
+    for (const hw of ['no-preference', 'prefer-software']) {
+      const cfg = {
+        codec,
+        width: w,
+        height: h,
+        bitrate: bps,
+        framerate: fps,
+        hardwareAcceleration: hw,
+        avc: { format: 'avc' },
+      };
+      try {
+        const sup = await VideoEncoder.isConfigSupported(cfg);
+        if (sup.supported) return cfg;
+      } catch {}
+    }
   }
   return null;
 }
@@ -100,11 +109,18 @@ export class ShowcaseRecorder {
     this._stopping = false;
     this._ready = false;
 
-    const encConfig = await pickH264Config(w, h, fps, bps);
+    let encConfig = await pickH264Config(w, h, fps, bps);
+    if (!encConfig && resMode !== '1080p') {
+      // Auto-fallback to 1080p instead of cancelling!
+      this._resMode = '1080p';
+      this._cfg = this.getPresetConfig(aspectMode, '1080p');
+      encConfig = await pickH264Config(this._cfg.w, this._cfg.h, this._cfg.fps, this._cfg.bps);
+    }
     if (!encConfig) {
-      this.onError?.('H.264 MP4 encoding is not supported at this resolution. Try 1080p.');
+      this.onError?.('H.264 MP4 encoding is not supported in this browser.');
       return;
     }
+    const { w: cw, h: ch } = this._cfg;
 
     this._saved = {
       width: window.innerWidth,
@@ -117,13 +133,13 @@ export class ShowcaseRecorder {
     };
 
     this._compCanvas = document.createElement('canvas');
-    this._compCanvas.width = w;
-    this._compCanvas.height = h;
+    this._compCanvas.width = cw;
+    this._compCanvas.height = ch;
     this._compCtx = this._compCanvas.getContext('2d', { alpha: false });
 
     this.renderer.setPixelRatio(1);
-    this.renderer.setSize(w, h, false);
-    updateFrustum(w / h);
+    this.renderer.setSize(cw, ch, false);
+    updateFrustum(cw / ch);
     camera.zoom = aspectMode === '1:1' ? 0.92 : 1.02;
     camera.updateProjectionMatrix();
     controls.enabled = false;
@@ -131,7 +147,7 @@ export class ShowcaseRecorder {
     this._target = new ArrayBufferTarget();
     this._muxer = new Muxer({
       target: this._target,
-      video: { codec: 'avc', width: w, height: h },
+      video: { codec: 'avc', width: cw, height: ch },
       fastStart: 'in-memory',
     });
 
